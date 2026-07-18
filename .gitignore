@@ -39,7 +39,9 @@ yarn-error.log*
 # claude code
 .claude/
 .superpowers/
-docs/
+docs/*
+# ...but track the superpowers design docs & plans for this project
+!docs/superpowers/
 
 # typescript
 *.tsbuildinfo
