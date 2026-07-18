@@ -8,18 +8,22 @@ import {
   AboutPreview,
 } from "./_ui";
 import { Divider } from "@/platform/components/Divider";
+import { GlyphField } from "./_ui/GlyphField";
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <Divider />
-      <BentoGrid />
-      <ExperiencePreview />
-      <ProjectsPreview />
-      <AboutPreview />
-      <Philosophy />
-      <CTA />
-    </main>
+    <>
+      <GlyphField />
+      <main>
+        <Hero />
+        <Divider />
+        <BentoGrid />
+        <ExperiencePreview />
+        <ProjectsPreview />
+        <AboutPreview />
+        <Philosophy />
+        <CTA />
+      </main>
+    </>
   );
 }

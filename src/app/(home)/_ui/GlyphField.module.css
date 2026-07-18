@@ -1,0 +1,48 @@
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* warm gradient mesh (softened) behind the glyphs — colours reference the
+     shared --color-gradient-* tokens so the mesh tracks the palette */
+  background:
+    radial-gradient(ellipse at 20% 40%, color-mix(in srgb, var(--color-gradient-pink) 55%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 45%, color-mix(in srgb, var(--color-gradient-lavender) 55%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 75%, color-mix(in srgb, var(--color-gradient-blue) 50%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 15%, color-mix(in srgb, var(--color-gradient-peach) 55%, transparent) 0%, transparent 50%),
+    var(--color-bg);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* readability halo: fades the field down under the content column, lively at
+   edges. Widened/strengthened so hero copy keeps a legible backdrop on wide
+   viewports where the text runs past the bright centre. Colour = --color-bg. */
+.halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    68% 62% at 50% 42%,
+    color-mix(in srgb, var(--color-bg) 94%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg) 68%, transparent) 46%,
+    transparent 80%
+  );
+}
+
+/* portrait / mobile: hero content is taller and narrower, so widen + heighten the clearing */
+@media (max-width: 640px) {
+  .halo {
+    background: radial-gradient(
+      94% 50% at 50% 40%,
+      color-mix(in srgb, var(--color-bg) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 72%, transparent) 46%,
+      transparent 82%
+    );
+  }
+}
