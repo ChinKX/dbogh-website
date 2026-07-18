@@ -1,0 +1,45 @@
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* warm gradient mesh (softened) behind the glyphs */
+  background:
+    radial-gradient(ellipse at 20% 40%, rgba(252, 231, 243, 0.55) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 45%, rgba(221, 214, 254, 0.55) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 75%, rgba(191, 219, 254, 0.5) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 15%, rgba(254, 215, 170, 0.55) 0%, transparent 50%),
+    var(--color-bg);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* readability halo: fades the field down under the content column, lively at edges */
+.halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    62% 58% at 50% 42%,
+    rgba(247, 244, 237, 0.92) 0%,
+    rgba(247, 244, 237, 0.55) 42%,
+    rgba(247, 244, 237, 0) 74%
+  );
+}
+
+/* portrait / mobile: hero content is taller and narrower, so widen + heighten the clearing */
+@media (max-width: 640px) {
+  .halo {
+    background: radial-gradient(
+      92% 46% at 50% 40%,
+      rgba(247, 244, 237, 0.92) 0%,
+      rgba(247, 244, 237, 0.6) 46%,
+      rgba(247, 244, 237, 0) 78%
+    );
+  }
+}
