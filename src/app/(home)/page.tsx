@@ -15,14 +15,14 @@ export default function Home() {
     <>
       <GlyphField />
       <main>
-      <Hero />
-      <Divider />
-      <BentoGrid />
-      <ExperiencePreview />
-      <ProjectsPreview />
-      <AboutPreview />
-      <Philosophy />
-      <CTA />
+        <Hero />
+        <Divider />
+        <BentoGrid />
+        <ExperiencePreview />
+        <ProjectsPreview />
+        <AboutPreview />
+        <Philosophy />
+        <CTA />
       </main>
     </>
   );
