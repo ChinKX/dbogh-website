@@ -1,6 +1,5 @@
 import {
   Hero,
-  Marquee,
   BentoGrid,
   Philosophy,
   CTA,
@@ -8,22 +7,20 @@ import {
   ProjectsPreview,
   AboutPreview,
 } from "./_ui";
-import { GlyphField } from "./_ui/GlyphField";
+import ui from "@/shared/ui.module.css";
 
 export default function Home() {
   return (
-    <>
-      <GlyphField />
-      <main>
-        <Hero />
-        <Marquee />
-        <Philosophy />
-        <BentoGrid />
-        <ProjectsPreview />
-        <ExperiencePreview />
-        <AboutPreview />
-        <CTA />
-      </main>
-    </>
+    <main>
+      <Hero />
+      <ExperiencePreview />
+      <ProjectsPreview />
+      <hr className={ui.hr} />
+      <Philosophy />
+      <BentoGrid />
+      <AboutPreview />
+      <hr className={ui.hr} />
+      <CTA />
+    </main>
   );
 }

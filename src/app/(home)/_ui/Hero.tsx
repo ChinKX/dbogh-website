@@ -1,47 +1,33 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { Button } from '@/platform/components/Button';
-import { fadeUp, staggerContainer } from '@/platform/lib/motion';
+import { Itty } from '@/shared/duck/Itty';
+import { DuckButton } from '@/shared/duck/DuckButton';
+import { Reveal } from '@/shared/Reveal';
+import ui from '@/shared/ui.module.css';
 import styles from './Hero.module.css';
 
 export function Hero() {
   return (
-    <section className={styles.section}>
-      <motion.div
-        className={styles.content}
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.p className={styles.eyebrow} variants={fadeUp} transition={{ duration: 0.5 }}>
-          <span className={styles.dot} aria-hidden />
-          DREAM BIG OR GO HOME
-        </motion.p>
-
-        <motion.h1 className={styles.heading} variants={fadeUp} transition={{ duration: 0.7 }}>
-          <span className={styles.hello}>Hi, I&apos;m Kai.</span>
-          <span className={styles.line}>
-            A software developer who crafts with <em className={styles.accent}>intent.</em>
-          </span>
-        </motion.h1>
-
-        <motion.div className={styles.footer} variants={fadeUp} transition={{ duration: 0.5 }}>
-          <p className={styles.subtitle}>
-            I build digital products that merge thoughtful design with robust engineering
-            — from concept to production.
-          </p>
-          <Button
-            variant="primary"
-            className={styles.cta}
-            icon={<ArrowRight size={18} aria-hidden />}
-            href="mailto:kxiang168@gmail.com"
-          >
-            Get in touch
-          </Button>
-        </motion.div>
-      </motion.div>
-    </section>
+    <>
+      <Itty />
+      <Reveal className={styles.intro}>
+        <span className={ui.chip}>DREAM BIG OR GO HOME</span>
+        <h1 className={styles.heading}>
+          Hi, I&apos;m Kai.
+          <br />
+          A software developer who crafts with intent.
+        </h1>
+        <p className={styles.subtitle}>
+          I build digital products that merge thoughtful design with robust engineering
+          — from concept to production.
+        </p>
+        <div className={ui.btns}>
+          <a className={`${ui.btn} ${ui.btnPrimary}`} href="mailto:kxiang168@gmail.com">
+            Get in touch <ArrowRight size={14} aria-hidden />
+          </a>
+          <DuckButton className={ui.btn}>Stuck on a bug? Talk it through with Itty</DuckButton>
+          <kbd className={ui.kbd} title="Keyboard shortcut">D</kbd>
+        </div>
+      </Reveal>
+    </>
   );
 }

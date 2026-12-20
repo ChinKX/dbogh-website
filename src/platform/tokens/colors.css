@@ -1,38 +1,25 @@
 :root {
-  /* Surfaces */
-  --color-bg: #f5f1e8;
-  --color-surface: #f5f1e8;
-  --color-surface-subtle: #fafafc;
+  /* "Light and minimal" palette */
+  --bg: #fafaf8;
+  --ink: #141414;
+  --mute: #77756f;
+  --line: #e7e6e1;
+  --card: #f2f1ec;
+  --cardline: #e2e0d9;
+  --accent: #ff7a59; /* soft coral */
+  --duck: #ffc93c;
+
+  /* Legacy aliases kept so platform primitives stay on-palette */
+  --color-bg: var(--bg);
+  --color-surface: var(--bg);
   --color-surface-card: #fff;
-  --color-surface-warm: rgba(28, 28, 28, 0.04);
-
-  /* Text — opacity-based from #1c1c1c */
-  --color-text-primary: #1c1c1c;
-  --color-text-secondary: #5f5f5d;
-  --color-text-muted: rgba(28, 28, 28, 0.4);
-  --color-text-inverse: #fcfbf8;
-  --color-text-inverse-muted: rgba(252, 251, 248, 0.5);
-
-  /* Borders */
-  --color-border: #eceae4;
-  --color-border-interactive: rgba(28, 28, 28, 0.4);
-
-  /* Dark surfaces */
-  --color-dark: #1a1917;
-
-  /* Signature accent — "DBOGH vermilion". Used sparingly: marks, italics,
-     hover states and the closing statement. Echoes the coral in the glyph field. */
-  --color-accent: #e0552d;
-  --color-accent-soft: rgba(224, 85, 45, 0.12);
-
-  /* Hairline rules for the editorial grid */
-  --color-rule: rgba(28, 28, 28, 0.14);
-  --color-rule-inverse: rgba(252, 251, 248, 0.14);
-
-  /* Hero gradient mesh colors */
-  --color-gradient-pink: #fce7f3;
-  --color-gradient-peach: #fed7aa;
-  --color-gradient-coral: #fecaca;
-  --color-gradient-lavender: #ddd6fe;
-  --color-gradient-blue: #bfdbfe;
+  --color-surface-warm: var(--card);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--mute);
+  --color-text-muted: var(--mute);
+  --color-text-inverse: #fff;
+  --color-text-inverse-muted: rgba(255, 255, 255, 0.6);
+  --color-border: var(--line);
+  --color-border-interactive: var(--ink);
+  --color-dark: var(--ink);
 }
