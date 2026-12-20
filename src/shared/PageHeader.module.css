@@ -1,0 +1,26 @@
+.header {
+  margin-top: 72px;
+}
+
+.label {
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.title {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.intro {
+  margin-top: 14px;
+  color: var(--mute);
+}
+
+@media (max-width: 520px) {
+  .header {
+    margin-top: 48px;
+  }
+}

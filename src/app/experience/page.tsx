@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { Text } from '@/platform/components/Text';
 import { ExperienceTimeline } from './_ui/ExperienceTimeline';
-import styles from './page.module.css';
+import { PageHeader } from '@/shared/PageHeader';
+import ui from '@/shared/ui.module.css';
 
 export const metadata: Metadata = {
   title: 'Experience — DBOGH',
@@ -11,12 +11,11 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <Text variant="mono" color="muted">EXPERIENCE</Text>
-        <Text variant="heading" as="h1">Where I&apos;ve worked.</Text>
-      </header>
-      <ExperienceTimeline />
+    <main>
+      <PageHeader label="Experience" title="Where I've worked." />
+      <section className={ui.section} style={{ marginTop: 40 }}>
+        <ExperienceTimeline />
+      </section>
     </main>
   );
 }

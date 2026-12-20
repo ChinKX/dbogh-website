@@ -1,64 +1,33 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { Text } from '@/platform/components/Text';
-import { fadeUp, staggerContainer } from '@/platform/lib/motion';
 import { experiencePreview } from '@/data/experience';
-import styles from './ExperiencePreview.module.css';
-
-const MotionLink = motion.create(Link);
+import { Reveal } from '@/shared/Reveal';
+import ui from '@/shared/ui.module.css';
 
 export function ExperiencePreview() {
   return (
-    <motion.section
-      className={styles.section}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-      variants={staggerContainer}
-    >
-      <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-        <Text variant="mono" color="muted">
-          WHERE I&apos;VE WORKED
-        </Text>
-      </motion.div>
-
-      <motion.div
-        className={styles.cards}
-        variants={staggerContainer}
-      >
-        {experiencePreview.map((role) => (
-          <motion.div
-            key={role.company}
-            className={`${styles.card} ${styles[role.variant]}`}
-            variants={fadeUp}
-            transition={{ duration: 0.5 }}
-          >
-            <span className={styles.period}>{role.period}</span>
-            {role.logo && (
-              <div className={styles.logoWrap}>
-                <img src={role.logo} alt="" className={styles.logo} />
+    <section className={ui.section}>
+      <div className={ui.sechead}>
+        <h2>Where I&apos;ve worked</h2>
+      </div>
+      <ol className={ui.tl}>
+        {experiencePreview.map((role) => {
+          const now = /present/i.test(role.period);
+          return (
+            <Reveal as="li" key={role.company} className={`${ui.job} ${now ? ui.jobNow : ''}`}>
+              <div className={ui.jh}>
+                <h3>
+                  {role.logo && <img src={role.logo} alt="" className={ui.logo} />}
+                  {role.company}
+                </h3>
+                <span className={`${ui.when} ${now ? ui.whenNow : ''}`}>{role.period}</span>
               </div>
-            )}
-            <h3 className={styles.company}>{role.company}</h3>
-            <span className={styles.title}>{role.title}</span>
-            {role.tagline && (
-              <span className={styles.tagline}>{role.tagline}</span>
-            )}
-          </motion.div>
-        ))}
-      </motion.div>
-
-      <MotionLink
-        href="/experience"
-        className={styles.link}
-        variants={fadeUp}
-        transition={{ duration: 0.5 }}
-      >
-        View full journey <ArrowRight size={16} aria-hidden />
-      </MotionLink>
-    </motion.section>
+              <p className={ui.role}>{role.title}</p>
+              {role.tagline && <p className={ui.what}>{role.tagline}</p>}
+            </Reveal>
+          );
+        })}
+      </ol>
+      <Link href="/experience" className={ui.link}>View full journey →</Link>
+    </section>
   );
 }

@@ -1,53 +1,35 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Text } from '@/platform/components/Text';
-import { Pill } from '@/platform/components/Pill';
-import { fadeUp, staggerContainer } from '@/platform/lib/motion';
 import { education } from '@/data/about';
-import styles from './Education.module.css';
+import { Reveal } from '@/shared/Reveal';
+import ui from '@/shared/ui.module.css';
 
 export function Education() {
   return (
-    <motion.section
-      className={styles.section}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={staggerContainer}
-    >
-      <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-        <Text variant="mono" color="muted">EDUCATION</Text>
-      </motion.div>
-
-      <motion.div
-        className={styles.card}
-        variants={fadeUp}
-        transition={{ duration: 0.5 }}
-      >
-        <h3 className={styles.university}>{education.university}</h3>
-        <span className={styles.location}>{education.location}</span>
-        <span className={styles.period}>{education.period}</span>
-        <p className={styles.degree}>{education.degree}</p>
-        <div className={styles.stats}>
-          <div className={styles.stat}>
-            <span className={styles.statValue}>{education.cgpa}</span>
-            <span className={styles.statLabel}>CGPA</span>
+    <section className={ui.section}>
+      <div className={ui.sechead}>
+        <h2>Education</h2>
+      </div>
+      <Reveal>
+        <div className={ui.jh}>
+          <h3>{education.university}</h3>
+          <span className={ui.when}>{education.period}</span>
+        </div>
+        <p className={ui.what}>{education.location}</p>
+        <p className={ui.role} style={{ marginTop: 10 }}>{education.degree}</p>
+        <div className={ui.rows} style={{ marginTop: 16 }}>
+          <div className={ui.row}>
+            <h3>CGPA</h3>
+            <span className={ui.statValue}>{education.cgpa}</span>
           </div>
-          <div className={styles.stat}>
-            <span className={styles.statValue}>{education.honours}</span>
-            <span className={styles.statLabel}>Honours</span>
+          <div className={ui.row}>
+            <h3>Honours</h3>
+            <span className={ui.statValue}>{education.honours}</span>
           </div>
         </div>
-        <div className={styles.coursework}>
-          <span className={styles.courseworkLabel}>Key Coursework</span>
-          <div className={styles.pills}>
-            {education.coursework.map((course) => (
-              <Pill key={course}>{course}</Pill>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-    </motion.section>
+        <p className={ui.lead} style={{ marginTop: 18 }}>Key Coursework</p>
+        <ul className={ui.chips}>
+          {education.coursework.map((course) => <li key={course}>{course}</li>)}
+        </ul>
+      </Reveal>
+    </section>
   );
 }

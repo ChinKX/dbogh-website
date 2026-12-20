@@ -1,57 +1,25 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Text } from '@/platform/components/Text';
-import { fadeUp, staggerContainer } from '@/platform/lib/motion';
 import { tiles } from '../_data/content';
-import { BentoTile } from './BentoTile';
-import styles from './BentoGrid.module.css';
+import { Reveal } from '@/shared/Reveal';
+import ui from '@/shared/ui.module.css';
 
 export function BentoGrid() {
   return (
-    <section className={styles.section}>
-      <motion.div
-        className={styles.header}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
-        variants={staggerContainer}
-      >
-        <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-          <Text variant="mono" color="muted">
-            WHAT I BRING
-          </Text>
-        </motion.div>
-        <motion.div variants={fadeUp} transition={{ duration: 0.6 }}>
-          <Text variant="heading">
-            Built different, by design.
-          </Text>
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        className={styles.grid}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={staggerContainer}
-      >
-        {tiles.map((tile) => (
-          <motion.div
-            key={tile.label}
-            variants={fadeUp}
-            transition={{ duration: 0.5 }}
-          >
-            <BentoTile
-              variant={tile.variant}
-              icon={tile.icon}
-              label={tile.label}
-              heading={tile.heading}
-              description={tile.description}
-            />
-          </motion.div>
+    <section className={ui.section}>
+      <div className={ui.sechead}>
+        <h2>Built different, by design.</h2>
+        <span>What I bring</span>
+      </div>
+      <div className={ui.rows}>
+        {tiles.map((tile, i) => (
+          <Reveal key={tile.label} className={ui.row} delay={(i % 4) * 0.06}>
+            <div>
+              <h3>{tile.heading.replace('\n', ' ')}</h3>
+              <p>{tile.description}</p>
+            </div>
+            <span className={ui.when}>{tile.label}</span>
+          </Reveal>
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 }

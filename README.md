@@ -36,7 +36,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ```
 src/
 ├── app/                          # Next.js App Router
-│   ├── layout.tsx                # Root layout + font loading
+│   ├── layout.tsx                # Root layout, font, page column, duck panel
 │   ├── globals.css               # Token imports + base reset
 │   └── (home)/                   # Home route group (URL: /)
 │       ├── page.tsx              # Composes all sections
@@ -80,32 +80,30 @@ app/ → shared/ → platform/
 
 ## Design System
 
-Built on the [Lovable](https://lovable.dev) warm cream design system.
+"Light and minimal": a single centered 660px column, one monospace font, hairline dividers and a few retro pixel touches.
 
-### Tokens
-
-All styles are driven by CSS custom properties — no hardcoded values in component CSS.
+### Tokens (`src/platform/tokens/colors.css`)
 
 | Token | Value | Role |
 |-------|-------|------|
-| `--color-bg` | `#f7f4ed` | Warm parchment cream background |
-| `--color-dark` | `#1c1c1c` | Charcoal — dark surfaces, primary text |
-| `--color-text-secondary` | `#5f5f5d` | Muted body text |
-| `--color-border` | `#eceae4` | Warm borders for containment |
-| `--color-text-inverse` | `#fcfbf8` | Text on dark surfaces |
-| `--shadow-inset-button` | inset shadow stack | Lovable's signature tactile button |
+| `--bg` | `#fafaf8` | Page background |
+| `--ink` | `#141414` | Primary text, borders, button shadows |
+| `--mute` | `#77756f` | Secondary text |
+| `--line` | `#e7e6e1` | Hairline dividers |
+| `--card` / `--cardline` | `#f2f1ec` / `#e2e0d9` | Work cards, chip borders |
+| `--accent` | `#ff7a59` | Soft coral: focus ring, "current" dots, primary button shadow |
 
 ### Typography
 
-| Role | Font | Weight |
-|------|------|--------|
-| Headings | Playfair Display | 600 |
-| Body | Inter | 400 |
-| Labels | Geist Mono | 500 |
+IBM Plex Mono (400/500/600) everywhere. 14.5px body (13.5px under 520px), line-height 1.55. Headings are body size or 17px at weight 600.
 
-### Spacing
+### Shared primitives
 
-8px base grid. Semantic aliases: `--section-padding-x` (120px), `--tile-gap` (16px), `--tile-padding` (36px).
+`src/shared/ui.module.css` holds the page column, section headings, list rows, timeline, chips, retro buttons, links and work cards used by every page. `src/shared/Reveal.tsx` is the fade-up-on-scroll wrapper (reduced motion respected via `MotionConfig`).
+
+### Itty & rubber duck mode
+
+`src/shared/duck/` contains Itty, the 16×16 pixel duck mascot on the home page, and the rubber duck debugging panel (opens with **D**, the home page button or the footer link; answers stay in `localStorage`).
 
 ## Deployment
 

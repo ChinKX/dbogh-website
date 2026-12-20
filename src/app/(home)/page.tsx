@@ -7,23 +7,20 @@ import {
   ProjectsPreview,
   AboutPreview,
 } from "./_ui";
-import { Divider } from "@/platform/components/Divider";
-import { GlyphField } from "./_ui/GlyphField";
+import ui from "@/shared/ui.module.css";
 
 export default function Home() {
   return (
-    <>
-      <GlyphField />
-      <main>
-        <Hero />
-        <Divider />
-        <BentoGrid />
-        <ExperiencePreview />
-        <ProjectsPreview />
-        <AboutPreview />
-        <Philosophy />
-        <CTA />
-      </main>
-    </>
+    <main>
+      <Hero />
+      <ExperiencePreview />
+      <ProjectsPreview />
+      <hr className={ui.hr} />
+      <Philosophy />
+      <BentoGrid />
+      <AboutPreview />
+      <hr className={ui.hr} />
+      <CTA />
+    </main>
   );
 }

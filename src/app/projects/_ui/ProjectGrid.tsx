@@ -1,63 +1,37 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
-import { Pill } from '@/platform/components/Pill';
-import { fadeUp, staggerContainer } from '@/platform/lib/motion';
+import { ArrowUpRight } from 'lucide-react';
 import { projects } from '@/data/projects';
-import styles from './ProjectGrid.module.css';
+import { Reveal } from '@/shared/Reveal';
+import ui from '@/shared/ui.module.css';
 
 export function ProjectGrid() {
   return (
-    <motion.div
-      className={styles.grid}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-      variants={staggerContainer}
-    >
+    <div className={ui.cards}>
       {projects.map((project) => (
-        <motion.article
-          key={project.name}
-          className={styles.card}
-          variants={fadeUp}
-          transition={{ duration: 0.5 }}
-        >
-          {project.logo && (
-            <div className={styles.logoWrap}>
-              <img src={project.logo} alt="" className={styles.logo} />
+        <Reveal key={project.name}>
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={ui.card}
+            aria-label={`Visit ${project.name}`}
+          >
+            <div className={ui.cardTop}>
+              <span className={ui.cardLogo}>
+                {project.logo && <img src={project.logo} alt="" />}
+              </span>
+              <ArrowUpRight className={ui.cardArrow} size={20} aria-hidden />
             </div>
-          )}
-          <div className={styles.cardHeader}>
-            <h3 className={styles.name}>{project.name}</h3>
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.externalLink}
-              aria-label={`Visit ${project.name}`}
-            >
-              <ExternalLink size={16} />
-            </a>
-          </div>
-
-          <p className={styles.description}>{project.description}</p>
-
-          <ul className={styles.highlights}>
-            {project.highlights.map((highlight, idx) => (
-              <li key={`${project.name}-highlight-${idx}`} className={styles.highlight}>
-                {highlight}
-              </li>
-            ))}
-          </ul>
-
-          <div className={styles.pills}>
-            {project.stack.map((tech) => (
-              <Pill key={tech}>{tech}</Pill>
-            ))}
-          </div>
-        </motion.article>
+            <h3 className={ui.cardName}>{project.name}</h3>
+            <p className={ui.cardDesc}>{project.description}</p>
+            <ul className={ui.bullets}>
+              {project.highlights.map((h, idx) => <li key={`${project.name}-${idx}`}>{h}</li>)}
+            </ul>
+            <ul className={ui.chips}>
+              {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
+            </ul>
+          </a>
+        </Reveal>
       ))}
-    </motion.div>
+    </div>
   );
 }

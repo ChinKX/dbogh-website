@@ -1,25 +1,16 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import { Navigation } from "@/shared/Navigation";
 import { Footer } from "@/shared/Footer";
+import { Providers } from "@/shared/Providers";
+import { DuckMode } from "@/shared/duck/DuckMode";
+import ui from "@/shared/ui.module.css";
 import "./globals.css";
 
-const inter = Inter({
+const plex = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex",
   display: "swap",
 });
 
@@ -38,20 +29,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+export const viewport = { themeColor: "#fafaf8" };
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${playfair.variable} ${geistMono.variable}`}
-    >
+    <html lang="en" className={plex.variable}>
       <body>
-        <Navigation />
-        {children}
-        <Footer />
+        <Providers>
+          <div className={ui.wrap}>
+            <Navigation />
+            {children}
+            <Footer />
+          </div>
+          <DuckMode />
+        </Providers>
       </body>
     </html>
   );
