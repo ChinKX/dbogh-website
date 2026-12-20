@@ -175,10 +175,14 @@ export function Itty() {
         const pad = kids.length * 30;
         const lo = pad;
         const hi = Math.max(lo, W() - 56 - pad);
-        const nx = Math.round(lo + Math.random() * (hi - lo));
+        // head for the far side (last 30% of the range on the other side), so
+        // each swim crosses the column instead of stopping somewhere mid-way
+        const span = hi - lo;
+        const goRight = x < lo + span / 2;
+        const nx = Math.round(goRight ? hi - Math.random() * span * 0.3 : lo + Math.random() * span * 0.3);
         if (Math.abs(nx - x) < 40) { swim(); return; }
-        // constant ~80px/s so short and long swims look the same speed
-        const dur = Math.min(4.5, Math.max(1.2, Math.abs(nx - x) / 80));
+        // steady ~110px/s so short and long swims look the same speed
+        const dur = Math.min(5, Math.max(1.2, Math.abs(nx - x) / 110));
         left = nx < x;
         x = nx;
         mark.classList.add(styles.swim);
