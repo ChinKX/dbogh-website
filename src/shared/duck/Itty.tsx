@@ -49,12 +49,15 @@ export function Itty() {
     const W = () => head.clientWidth;
     const duckOpen = () => document.documentElement.classList.contains('dk-open');
 
-    function place() {
+    // dur: glide time in seconds (swims scale it with distance for a steady pace)
+    function place(dur = 0.6) {
+      mark.style.transitionDuration = `${dur}s`;
       mark.style.transform = `translateX(${x}px)`;
       mark.classList.toggle(styles.left, left);
       kids.forEach((k, i) => {
         let kx = left ? x + 56 + 4 + i * 30 : x - 30 - i * 30;
         kx = Math.max(0, Math.min(W() - 28, kx));
+        k.style.transitionDuration = `${dur}s`;
         k.style.transitionDelay = `${0.25 + i * 0.2}s`;
         k.style.transform = `translateX(${kx}px)`;
         k.classList.toggle(styles.left, left);
@@ -174,11 +177,14 @@ export function Itty() {
         const hi = Math.max(lo, W() - 56 - pad);
         const nx = Math.round(lo + Math.random() * (hi - lo));
         if (Math.abs(nx - x) < 40) { swim(); return; }
+        // constant ~80px/s so short and long swims look the same speed
+        const dur = Math.min(4.5, Math.max(1.2, Math.abs(nx - x) / 80));
         left = nx < x;
         x = nx;
         mark.classList.add(styles.swim);
-        place();
-        later(() => mark.classList.remove(styles.swim), 3200);
+        place(dur);
+        busy = Date.now() + dur * 1000;
+        later(() => mark.classList.remove(styles.swim), dur * 1000);
         swim();
       }, 5000 + Math.random() * 4000);
     }
