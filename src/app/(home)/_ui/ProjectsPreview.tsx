@@ -15,9 +15,11 @@ export function ProjectsPreview() {
           <Reveal key={project.name}>
             <a href={project.url} target="_blank" rel="noopener noreferrer" className={ui.card}>
               <div className={ui.cardTop}>
-                <span className={ui.cardLogo}>
-                  {project.logo && <img src={project.logo} alt="" />}
-                </span>
+                {project.logo && (
+                  <span className={ui.cardLogo}>
+                    <img src={project.logo} alt="" />
+                  </span>
+                )}
                 <ArrowUpRight className={ui.cardArrow} size={20} aria-hidden />
               </div>
               <h3 className={ui.cardName}>{project.name}</h3>
