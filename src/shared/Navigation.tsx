@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import styles from '@/shared/Navigation.module.css';
 
@@ -13,6 +14,8 @@ const navLinks = [
 
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -40,12 +43,18 @@ export function Navigation() {
   return (
     <header className={styles.header}>
       <Link href="/" className={styles.logo}>
-        DBOGH
+        DBOGH<span className={styles.logoDot} aria-hidden />
       </Link>
 
       <nav className={styles.nav}>
-        {navLinks.map((link) => (
-          <Link key={link.href} href={link.href} className={styles.navLink}>
+        {navLinks.map((link, i) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={styles.navLink}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+          >
+            <span className={styles.navIndex} aria-hidden>{String(i + 1).padStart(2, '0')}</span>
             {link.label}
           </Link>
         ))}
@@ -81,6 +90,7 @@ export function Navigation() {
                   key={link.href}
                   href={link.href}
                   className={styles.mobileNavLink}
+                  aria-current={isActive(link.href) ? 'page' : undefined}
                   onClick={() => setMenuOpen(false)}
                 >
                   {link.label}

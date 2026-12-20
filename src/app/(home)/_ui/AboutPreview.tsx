@@ -3,10 +3,11 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { Text } from '@/platform/components/Text';
 import { fadeUp, staggerContainer } from '@/platform/lib/motion';
 import { aboutStats } from '@/data/about';
+import { SectionHeader } from './SectionHeader';
 import styles from './AboutPreview.module.css';
+import linkStyles from './ProjectsPreview.module.css';
 
 const MotionLink = motion.create(Link);
 
@@ -20,15 +21,10 @@ export function AboutPreview() {
       variants={staggerContainer}
     >
       <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-        <Text variant="mono" color="muted">
-          ABOUT ME
-        </Text>
+        <SectionHeader index="05" label="ABOUT ME" />
       </motion.div>
 
-      <motion.div
-        className={styles.stats}
-        variants={staggerContainer}
-      >
+      <motion.dl className={styles.stats} variants={staggerContainer}>
         {aboutStats.map((stat) => (
           <motion.div
             key={stat.label}
@@ -36,15 +32,15 @@ export function AboutPreview() {
             variants={fadeUp}
             transition={{ duration: 0.5 }}
           >
-            <span className={styles.statValue}>{stat.value}</span>
-            <span className={styles.statLabel}>{stat.label}</span>
+            <dt className={styles.statLabel}>{stat.label}</dt>
+            <dd className={styles.statValue}>{stat.value}</dd>
           </motion.div>
         ))}
-      </motion.div>
+      </motion.dl>
 
       <MotionLink
         href="/about"
-        className={styles.link}
+        className={linkStyles.link}
         variants={fadeUp}
         transition={{ duration: 0.5 }}
       >

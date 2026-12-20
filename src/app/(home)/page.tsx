@@ -1,5 +1,6 @@
 import {
   Hero,
+  Marquee,
   BentoGrid,
   Philosophy,
   CTA,
@@ -7,7 +8,6 @@ import {
   ProjectsPreview,
   AboutPreview,
 } from "./_ui";
-import { Divider } from "@/platform/components/Divider";
 import { GlyphField } from "./_ui/GlyphField";
 
 export default function Home() {
@@ -16,12 +16,12 @@ export default function Home() {
       <GlyphField />
       <main>
         <Hero />
-        <Divider />
-        <BentoGrid />
-        <ExperiencePreview />
-        <ProjectsPreview />
-        <AboutPreview />
+        <Marquee />
         <Philosophy />
+        <BentoGrid />
+        <ProjectsPreview />
+        <ExperiencePreview />
+        <AboutPreview />
         <CTA />
       </main>
     </>

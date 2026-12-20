@@ -1,11 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Text } from '@/platform/components/Text';
-import { Pill } from '@/platform/components/Pill';
-import { Icon } from '@/platform/components/Icon';
-import { fadeUp, fadeIn, staggerContainer } from '@/platform/lib/motion';
-import { philosophyPills } from '../_data/content';
+import { fadeUp, staggerContainer } from '@/platform/lib/motion';
+import { SectionHeader } from './SectionHeader';
 import styles from './Philosophy.module.css';
 
 export function Philosophy() {
@@ -17,12 +14,8 @@ export function Philosophy() {
       viewport={{ once: true, amount: 0.3 }}
       variants={staggerContainer}
     >
-      <motion.div variants={fadeIn} transition={{ duration: 0.6 }} className={styles.gradientLine} />
-
       <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-        <Text variant="mono" color="muted" className={styles.label}>
-          HOW I THINK
-        </Text>
+        <SectionHeader index="01" label="HOW I THINK" />
       </motion.div>
 
       <motion.blockquote
@@ -30,25 +23,10 @@ export function Philosophy() {
         variants={fadeUp}
         transition={{ duration: 0.7 }}
       >
-        The best code is no code at all.{'\n'}
-        Every line you ship is a line you maintain.
+        <span className={styles.mark} aria-hidden>“</span>
+        <span className={styles.first}>The best code is no code at all.</span>
+        <span className={styles.second}>Every line you ship is a line you maintain.</span>
       </motion.blockquote>
-
-      <motion.div
-        className={styles.pills}
-        variants={staggerContainer}
-      >
-        {philosophyPills.map((pill) => (
-          <motion.div key={pill.label} variants={fadeUp} transition={{ duration: 0.4 }}>
-            <Pill
-              variant="default"
-              icon={<Icon icon={pill.icon} size={16} />}
-            >
-              {pill.label}
-            </Pill>
-          </motion.div>
-        ))}
-      </motion.div>
     </motion.section>
   );
 }

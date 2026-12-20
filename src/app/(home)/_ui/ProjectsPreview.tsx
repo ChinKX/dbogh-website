@@ -2,11 +2,10 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { Text } from '@/platform/components/Text';
-import { Pill } from '@/platform/components/Pill';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { fadeUp, staggerContainer } from '@/platform/lib/motion';
 import { projectsPreview } from '@/data/projects';
+import { SectionHeader } from './SectionHeader';
 import styles from './ProjectsPreview.module.css';
 
 const MotionLink = motion.create(Link);
@@ -17,41 +16,39 @@ export function ProjectsPreview() {
       className={styles.section}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.2 }}
       variants={staggerContainer}
     >
       <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-        <Text variant="mono" color="muted">
-          WHAT I&apos;VE BUILT
-        </Text>
+        <SectionHeader index="03" label="WHAT I'VE BUILT" />
       </motion.div>
 
-      <motion.div
-        className={styles.cards}
-        variants={staggerContainer}
-      >
+      <motion.ul className={styles.list} variants={staggerContainer}>
         {projectsPreview.map((project) => (
-          <motion.div
-            key={project.name}
-            className={styles.card}
-            variants={fadeUp}
-            transition={{ duration: 0.5 }}
-          >
-            {project.logo && (
+          <motion.li key={project.name} variants={fadeUp} transition={{ duration: 0.5 }}>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.row}
+            >
               <div className={styles.logoWrap}>
-                <img src={project.logo} alt="" className={styles.logo} />
+                {project.logo && <img src={project.logo} alt="" className={styles.logo} />}
               </div>
-            )}
-            <h3 className={styles.name}>{project.name}</h3>
-            <p className={styles.description}>{project.description}</p>
-            <div className={styles.pills}>
-              {project.stack.slice(0, 4).map((tech) => (
-                <Pill key={tech}>{tech}</Pill>
-              ))}
-            </div>
-          </motion.div>
+              <div className={styles.main}>
+                <h3 className={styles.name}>{project.name}</h3>
+                <p className={styles.description}>{project.description}</p>
+              </div>
+              <ul className={styles.stack}>
+                {project.stack.slice(0, 4).map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+              <ArrowUpRight className={styles.arrow} size={28} aria-hidden />
+            </a>
+          </motion.li>
         ))}
-      </motion.div>
+      </motion.ul>
 
       <MotionLink
         href="/projects"

@@ -43,3 +43,19 @@ svg {
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+/* Editorial italic emphasis — <em> inside serif headings picks up the accent. */
+em {
+  font-style: italic;
+}
+
+/* Editorial page gutter: content column capped at --content-max-width,
+   never narrower than the section padding on small screens. */
+:root {
+  --gutter: max(var(--section-padding-x), calc((100% - var(--content-max-width)) / 2));
+}

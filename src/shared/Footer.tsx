@@ -59,6 +59,10 @@ const socialLinks: SocialLink[] = [
 export function Footer() {
   return (
     <footer className={styles.footer}>
+      <p className={styles.wordmark} aria-hidden>
+        DBOGH<span className={styles.wordmarkDot} />
+      </p>
+      <div className={styles.bottom}>
       <span className={styles.copyright}>
         &copy; 2026 Chin Kai Xiang · DBOGH. Dream big or go home.
       </span>
@@ -77,6 +81,7 @@ export function Footer() {
             </a>
           );
         })}
+      </div>
       </div>
     </footer>
   );

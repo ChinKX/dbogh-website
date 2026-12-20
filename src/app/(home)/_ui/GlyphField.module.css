@@ -28,7 +28,7 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    68% 62% at 50% 42%,
+    75% 62% at 34% 44%,
     color-mix(in srgb, var(--color-bg) 94%, transparent) 0%,
     color-mix(in srgb, var(--color-bg) 68%, transparent) 46%,
     transparent 80%

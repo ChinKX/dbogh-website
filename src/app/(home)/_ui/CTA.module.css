@@ -1,57 +1,77 @@
 .section {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-8);
-  padding: var(--section-padding-y) var(--section-padding-x);
+  gap: var(--space-12);
+  padding: var(--section-padding-y) var(--gutter);
   background:
-    radial-gradient(ellipse at 30% 50%, rgba(190, 24, 93, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 50%, rgba(124, 58, 237, 0.06) 0%, transparent 50%),
+    radial-gradient(60% 80% at 100% 0%, rgba(224, 85, 45, 0.18) 0%, transparent 60%),
     var(--color-dark);
-}
-
-.label {
-  text-align: center;
+  color: var(--color-text-inverse);
+  overflow: hidden;
 }
 
 .heading {
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: var(--color-text-inverse);
 }
 
-@media (min-width: 768px) {
-  .heading {
-    white-space: pre-line;
+.accent {
+  color: var(--color-accent);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-rule-inverse);
+}
+
+@media (min-width: 900px) {
+  .footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
   }
 }
 
 .subtitle {
+  max-width: 460px;
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
   color: var(--color-text-inverse-muted);
-  text-align: center;
-  max-width: 520px;
 }
 
 .buttons {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  width: 100%;
 }
 
-@media (min-width: 480px) {
-  .buttons {
-    flex-direction: row;
-    width: auto;
-    gap: var(--space-4);
-  }
+.primaryButton,
+.secondaryButton {
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.primaryButton {
-  background-color: var(--color-text-inverse);
-  color: var(--color-dark);
+.primaryButton:hover {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
 }
 
 .secondaryButton {
-  border-color: rgba(252, 251, 248, 0.25);
   color: var(--color-text-inverse);
+  border-color: var(--color-rule-inverse);
+}
+
+.secondaryButton:hover {
+  border-color: var(--color-text-inverse);
 }

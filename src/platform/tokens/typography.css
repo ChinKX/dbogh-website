@@ -1,6 +1,6 @@
 :root {
   /* Font families (populated by next/font CSS variables) */
-  --font-heading: var(--font-playfair), 'Georgia', serif;
+  --font-heading: var(--font-instrument), 'Georgia', serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), 'SF Mono', monospace;
 
@@ -14,10 +14,15 @@
   --text-3xl: 2rem;
   --text-4xl: 2.75rem;
   --text-5xl: 3.75rem;
+  --text-6xl: 5rem;
+  --text-7xl: 7rem;
 
   /* Font weights */
   --weight-normal: 400;
   --weight-semibold: 600;
+  /* Instrument Serif ships a single (regular) weight — headings rely on size,
+     not boldness, for hierarchy. */
+  --weight-heading: 400;
 
   /* Line heights */
   --leading-tight: 1.1;

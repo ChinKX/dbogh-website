@@ -1,7 +1,7 @@
 :root {
   /* Surfaces */
-  --color-bg: #f7f4ed;
-  --color-surface: #f7f4ed;
+  --color-bg: #f5f1e8;
+  --color-surface: #f5f1e8;
   --color-surface-subtle: #fafafc;
   --color-surface-card: #fff;
   --color-surface-warm: rgba(28, 28, 28, 0.04);
@@ -18,7 +18,16 @@
   --color-border-interactive: rgba(28, 28, 28, 0.4);
 
   /* Dark surfaces */
-  --color-dark: #1c1c1c;
+  --color-dark: #1a1917;
+
+  /* Signature accent — "DBOGH vermilion". Used sparingly: marks, italics,
+     hover states and the closing statement. Echoes the coral in the glyph field. */
+  --color-accent: #e0552d;
+  --color-accent-soft: rgba(224, 85, 45, 0.12);
+
+  /* Hairline rules for the editorial grid */
+  --color-rule: rgba(28, 28, 28, 0.14);
+  --color-rule-inverse: rgba(252, 251, 248, 0.14);
 
   /* Hero gradient mesh colors */
   --color-gradient-pink: #fce7f3;
