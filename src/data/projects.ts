@@ -19,7 +19,7 @@ export const projects: Project[] = [
       'Full-stack platform with analytics and CI/CD pipeline.',
     ],
     featured: true,
-    logo: '/logos/myrumahbaru.svg',
+    logo: '/logos/myrumahbaru-icon.svg',
   },
   {
     name: 'Grace',

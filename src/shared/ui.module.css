@@ -417,12 +417,13 @@ a.card:hover {
 }
 
 .cardLogo img {
-  max-width: 82%;
-  max-height: 70%;
+  max-width: 76%;
+  max-height: 76%;
   object-fit: contain;
 }
 
 .cardArrow {
+  margin-left: auto; /* stays right even when there is no logo tile */
   color: var(--mute);
   transition: color 0.2s, transform 0.2s steps(2);
 }
