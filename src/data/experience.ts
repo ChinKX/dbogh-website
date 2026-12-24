@@ -12,9 +12,25 @@ export interface ExperienceRole {
 
 export const experiences: ExperienceRole[] = [
   {
+    company: 'Aquariux Fintech',
+    title: 'Software Engineer',
+    period: '2026 — Present',
+    location: 'Singapore',
+    tagline: 'Fintech · Trading technology',
+    bullets: [
+      'Developing mobile and web experiences for trading and financial technology products.',
+      'Translating complex trading workflows and financial concepts into intuitive, user-friendly interfaces.',
+      'Building scalable frontend experiences with a focus on performance, reliability, and maintainability.',
+      'Working closely with product and engineering teams to deliver high-quality financial technology products.',
+    ],
+    tags: ['Web Development', 'Mobile Development'],
+    variant: 'dark',
+    logo: '/logos/aquariux.svg',
+  },
+  {
     company: 'Ryt Bank',
     title: 'Frontend Engineer',
-    period: '2024 — Present',
+    period: '2024 — 2026',
     location: 'Kuala Lumpur, Malaysia',
     tagline: 'Digital banking · Onboarding · CIAM',
     bullets: [
@@ -26,7 +42,7 @@ export const experiences: ExperienceRole[] = [
       'Utilized AI-assisted, spec-driven development workflows to enhance engineering productivity and delivery speed.',
     ],
     tags: ['React', 'React Native', 'UmiJS', 'Clean Architecture'],
-    variant: 'dark',
+    variant: 'light',
     logo: '/logos/rytbank.webp',
   },
   {
