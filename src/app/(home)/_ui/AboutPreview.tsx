@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { aboutStats } from '@/data/about';
 import { Reveal } from '@/shared/Reveal';
+import { yearsSince } from '@/shared/yearsSince';
 import ui from '@/shared/ui.module.css';
+import { YearsSince } from './YearsSince';
 
 export function AboutPreview() {
   return (
@@ -13,7 +15,13 @@ export function AboutPreview() {
         {aboutStats.map((stat) => (
           <Reveal key={stat.label} className={ui.row}>
             <h3>{stat.label}</h3>
-            <span className={ui.statValue}>{stat.value}</span>
+            <span className={ui.statValue}>
+              {'since' in stat ? (
+                <YearsSince {...stat.since} initial={yearsSince(stat.since.year, stat.since.month)} />
+              ) : (
+                stat.value
+              )}
+            </span>
           </Reveal>
         ))}
       </div>

@@ -57,8 +57,13 @@ export const personal = {
   interests: ['Tech enthusiast', 'Badminton'],
 };
 
-export const aboutStats = [
-  { value: '5+', label: 'Years Experience' },
+export type AboutStat =
+  | { label: string; value: string }
+  /** Counts full years since this month, so it never needs a manual bump. */
+  | { label: string; since: { year: number; month: number } };
+
+export const aboutStats: AboutStat[] = [
+  { since: { year: 2020, month: 9 }, label: 'Years Experience' },
   { value: '3.80', label: 'CGPA (First Class)' },
   { value: '4', label: 'Languages Spoken' },
 ];
