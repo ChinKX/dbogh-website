@@ -23,7 +23,7 @@ export const experiences: ExperienceRole[] = [
       'Building scalable frontend experiences with a focus on performance, reliability, and maintainability.',
       'Working closely with product and engineering teams to deliver high-quality financial technology products.',
     ],
-    tags: ['Full-Stack Development', 'React', 'React Native', 'AWS', 'Claude', 'Test-Driven Development'],
+    tags: ['React', 'React Native', 'AWS', 'Claude', 'Test-Driven Development'],
     variant: 'dark',
     logo: '/logos/aquariux.svg',
   },
